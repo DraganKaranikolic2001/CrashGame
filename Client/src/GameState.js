@@ -56,7 +56,7 @@ export const GameState =()=>{
     function handleMessage(msg){
         const handler = handlers[msg.type];
         if(!handler) return;
-        console.log('Handling message of type: ', msg.type + ' with payload: ', msg.payload + "and handler is : " , handler);
+        console.log('Handling ' , msg.type ,  msg.payload);
         handler(msg.payload);
     }
 
