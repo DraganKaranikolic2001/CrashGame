@@ -13,7 +13,7 @@ const PHASES = {
 
 export const GameLoop = ({clock, emit}) => {
   if(!emit) throw new Error('emit je obavezan')
-  let phase;
+  let phase=null;
   let roundId = 0;
   let history = [];
 
@@ -75,7 +75,7 @@ export const GameLoop = ({clock, emit}) => {
       if(history.length > HISTORY_SIZE) history.pop();
     }
     function roundedMultiplier(){
-      return Number(currentMultiplier().toFixed(2));
+      return Math.floor(currentMultiplier()*100)/100;
     }
     function getHistory(){
       return [...history];

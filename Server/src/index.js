@@ -3,9 +3,9 @@ import {GameLoop} from './GameLoop.js'
 const PORT = 8080
 
 const wss = new WebSocketServer({port: PORT})
-
+const clock = {now:()=>Date.now()}
 const loop = GameLoop({
-    clock: {now:()=> Date.now()},
+    clock: clock,
     emit: (msg)=> broadcast(msg)
 })
 
@@ -21,7 +21,7 @@ wss.on('connection',(ws)=>{
              playerId,
             "balance": 1000,
             "history" : loop.getHistory(),
-            "serverNow": Date.now(),
+            "serverNow": clock.now(),
             "round" : loop.getRoundState()
         }
     }))

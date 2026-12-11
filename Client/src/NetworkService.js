@@ -35,6 +35,7 @@ export const NetworkService = ({
     };
     ws.onclose = e => {
       console.log ('WebSocket closed: ', e.code, e.reason);
+      gameState.handleMessage({type:'disconnected',payload:{}})
     };
   }
 

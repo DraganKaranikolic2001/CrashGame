@@ -13,6 +13,8 @@ export const GameState =()=>{
         history: []
     }
 
+    const listeners = new Set();
+
     const handlers = {
         'init':(p) =>{
             state.playerId = p.playerId;
@@ -50,19 +52,31 @@ export const GameState =()=>{
             state.crashedEnd = p.crashedEnd;
             state.history = [...p.history];
             state.phase = 'CRASHED';
+        },
+        'disconnected':()=>{
+            state.phase = 'DISCONNECTED'
         }
     }
 
     function handleMessage(msg){
         const handler = handlers[msg.type];
         if(!handler) return;
-        console.log('Handling ' , msg.type ,  msg.payload);
         handler(msg.payload);
+        notify();
+    }
+
+    function subscribe(fn){
+        listeners.add(fn);
+        return()=> listeners.delete(fn);
+    }
+    
+    function notify(){
+        for(const fn of listeners) fn(getState())
     }
 
     function getState(){
         return {...state, history: [...state.history]}
     }
 
-    return{getState, handleMessage}   
+    return{getState, handleMessage,subscribe}   
 }
